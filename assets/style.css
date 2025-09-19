@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background-color: #f5df4d;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+.wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.flex {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.d-flex {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.inputListUser {
+  margin-bottom: 20px;
+  width: 43%;
+  padding: 5px;
+  border-radius: 5px;
+}
+.addList {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+.main-content_list-element li {
+  margin-bottom: 5px;
+  border: 1px solid #000;
+  border-radius: 5px;
+  width: 50%;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background-color: #fff;
+}

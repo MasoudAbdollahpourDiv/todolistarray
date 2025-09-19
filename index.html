@@ -1,0 +1,119 @@
+<html>
+  <head>
+    <title>todolist</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <section class="main-content">
+      <div class="wrapper">
+        <div class="flex">
+          <h2>Make Your To Do List</h2>
+          <div>
+            <input
+              type="text"
+              name="input"
+              class="inputListUser"
+              placeholder="Inter your list"
+            />
+            <button class="addList">Click Here!</button>
+            <ul class="main-content_list-element d-flex"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      var inputListElement = document.querySelector(".inputListUser");
+      inputListElement.focus();
+      var addListElement = document.querySelector(".addList");
+      var listElementByUser = document.querySelector(
+        ".main-content_list-element"
+      );
+      var tasksOfUser = [];
+      var uniqeId = 0;
+      console.log(tasksOfUser);
+      function addTask() {
+        tasksOfUser.push({
+          title: inputListElement.value,
+          isDone: false,
+          id: uniqeId,
+        });
+        uniqeId++;
+        render();
+        setLocalStrorage(tasksOfUser);
+      }
+      function render() {
+        listElementByUser.innerHTML = "";
+        tasksOfUser.forEach(function (cur, i) {
+          // if (inputListElement.value.trim().length < 3) {
+          //   alert("Your task is under 3 word");
+          //   inputListElement.value = "";
+          //   inputListElement.focus();
+          //   return;
+          // }
+          //   var listItem = "<li>"; //ask teacher
+          //   listItem += `<span>${i + 1}: ${cur.title}</span>`;
+          //   listItem += "</li>";
+          //   listElementByUser.innerHTML = listItem;
+          var listItem = document.createElement("LI");
+          var listOfItemByUser = document.createElement("SPAN");
+          listOfItemByUser.textContent = `${i + 1}. ${cur.title}`;
+          listItem.appendChild(listOfItemByUser);
+          var div = document.createElement("DIV");
+          var btnToggler = document.createElement("BUTTON");
+          btnToggler.setAttribute("title", cur.id);
+          btnToggler.addEventListener("click", function () {
+            taskToggler(parseInt(this.getAttribute("title")));
+          });
+          btnToggler.textContent = cur.isDone ? "Undone" : "Done";
+          div.appendChild(btnToggler);
+          var btnRemove = document.createElement("BUTTON");
+          btnRemove.textContent = "Remove";
+          btnRemove.setAttribute("title", cur.id);
+          btnRemove.addEventListener("click", function () {
+            removeItem(parseInt(this.getAttribute("title")));
+          });
+          div.appendChild(btnRemove);
+          listItem.appendChild(div);
+          listElementByUser.appendChild(listItem);
+        });
+      }
+      function taskToggler(item) {
+        tasksOfUser.forEach(function (cur, i) {
+          console.log(cur);
+          if (cur.id === item) {
+            cur.isDone = !cur.isDone;
+          }
+        });
+        render();
+        setLocalStrorage(tasksOfUser);
+      }
+      function removeItem(item) {
+        tasksOfUser.forEach(function (cur, i) {
+          console.log(item);
+          if (cur.id === item) {
+            tasksOfUser.splice(i, 1);
+          }
+          render();
+          setLocalStrorage(tasksOfUser);
+        });
+      }
+      function setLocalStrorage(item) {
+        localStorage.setItem("tasks", JSON.stringify(item));
+        localStorage.setItem("nextId", nextId);
+      }
+      function loadLocalStorage() {
+        var saveData = localStorage.getItem("tasks");
+        var saveNextId = localStorage.getItem("nextId");
+        if (saveData != null && saveData != undefined) {
+          tasksOfUser = JSON.parse(saveData);
+        }
+        if (saveNextId != null && saveNextId != undefined) {
+          nextId = JSON.parse(saveNextId);
+        }
+      }
+      loadLocalStorage();
+      render();
+      addListElement.addEventListener("click", addTask);
+    </script>
+  </body>
+</html>
